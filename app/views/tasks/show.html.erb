@@ -1,0 +1,29 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm border-0 p-4 mb-4">
+      <h1 class="fw-bold mb-3"><%= @task.title %></h1>
+      <p class="text-muted border-start ps-3 py-2 bg-light mb-4">
+        <%= @task.details.present? ? @task.details : "No details provided." %>
+      </p>
+
+      <div class="d-flex align-items-center mb-4">
+        <% if @task.completed %>
+          <i class="fa-regular fa-square-check text-success fs-5 me-2"></i>
+          <span class="text-success">Task completed</span>
+        <% else %>
+          <i class="fa-regular fa-square text-danger fs-5 me-2"></i>
+          <span class="text-danger">Task not completed yet</span>
+        <% end %>
+      </div>
+
+      <div class="d-flex gap-2 border-top pt-4">
+        <%= link_to edit_task_path(@task), class: "btn btn-outline-warning" do %>
+          <i class="fa-solid fa-pen"></i> Edit
+        <% end %>
+        <%= link_to tasks_path, class: "btn btn-light" do %>
+          <i class="fa-solid fa-arrow-left"></i> Back to list
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
